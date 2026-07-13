@@ -1,0 +1,9 @@
+target/
+dbt_packages/
+logs/
+dev.duckdb
+data/*.parquet
+__pycache__/
+*.pyc
+.venv/
+.user.yml

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw operational ledger events landed as parquet (stand-in for source-system extracts)."
+    meta:
+      external_location: "data/{name}.parquet"
+    tables:
+      - name: ledger
+      - name: accounts

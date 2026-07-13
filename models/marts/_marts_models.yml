@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_account_balance_rollforward
+    description: "Per-account, per-month opening balance, movement, and closing balance."
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: accounting_month
+        tests: [not_null]
+
+  - name: rpt_reconciliation
+    description: "Per-transaction debit/credit tie-out; imbalance should always be 0."
+    columns:
+      - name: txn_id
+        tests: [unique, not_null]

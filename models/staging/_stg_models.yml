@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: "Typed chart of accounts."
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: account_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['asset', 'liability', 'revenue', 'expense', 'equity']
+      - name: normal_side
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['debit', 'credit']
+
+  - name: stg_ledger
+    description: "Typed ledger entries, one row per debit or credit leg."
+    columns:
+      - name: entry_id
+        tests: [unique, not_null]           # <- catches duplicate_entry_id
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:                  # <- catches orphan_account
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: amount
+        tests: [not_null]                   # <- catches null_amount
+      - name: direction
+        tests:
+          - accepted_values:                # <- catches invalid_direction
+              arguments:
+                values: ['debit', 'credit']
